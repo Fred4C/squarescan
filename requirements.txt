@@ -1,0 +1,7 @@
+# Bibliotheken für SquareScan (Linux und macOS).
+# Mindestversionen statt fester Versionen, damit pip auf jedem System passende Pakete findet.
+numpy>=1.26
+opencv-python-headless>=4.9
+pymupdf>=1.24.3
+pillow>=10
+PySide6>=6.6

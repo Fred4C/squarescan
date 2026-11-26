@@ -1,0 +1,13 @@
+# Python-Umgebungen und Build-Ergebnisse
+.venv/
+.venv-mac/
+build/
+dist/
+pruefung/
+__pycache__/
+*.spec
+messung.txt
+
+# Private Scans nie hochladen: alle PDFs im Hauptordner außer der Testseite
+/*.pdf
+!/testseite.pdf

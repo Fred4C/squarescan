@@ -1,0 +1,40 @@
+name: Mac-App bauen (Intel)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  mac-intel:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: App bauen, signieren und Startprobe
+        env:
+          PYTHON: python
+        run: ./mac/build_app.sh
+
+      - name: Korrektur auf dem Mac prüfen (Testseite muss danach gerade sein)
+        run: |
+          .venv-mac/bin/python squarescan.py korrigieren -o pruefung testdaten/testseite_scan_4seiten.pdf
+          .venv-mac/bin/python squarescan.py messen pruefung/testseite_scan_4seiten.pdf | tee messung.txt
+          .venv-mac/bin/python - <<'EOF'
+          import re, sys
+          text = open("messung.txt", encoding="utf-8").read()
+          werte = [abs(float(x)) for x in re.findall(r"(?:Waagrechte|Senkrechte) ([+-][\d.]+)°", text)]
+          print(f"{len(werte)} Neigungen gemessen, größte: {max(werte):.3f}°")
+          sys.exit(len(werte) != 8 or max(werte) > 0.05)
+          EOF
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: SquareScan-macOS-Intel
+          path: dist/SquareScan-x86_64.zip
+          if-no-files-found: error
