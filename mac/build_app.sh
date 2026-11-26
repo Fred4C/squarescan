@@ -32,7 +32,7 @@ EXTRA=()
 if [ "$ARCH" = "x86_64" ] && [ "${MACOS%%.*}" -lt 13 ]; then
   EXTRA=("opencv-python-headless<4.10")
 fi
-.venv-mac/bin/pip install --only-binary=:all: -r requirements.txt "${EXTRA[@]}" pyinstaller
+.venv-mac/bin/pip install --only-binary=:all: -r requirements.txt ${EXTRA[@]+"${EXTRA[@]}"} pyinstaller
 
 echo "== Selbsttest der Bibliotheken"
 .venv-mac/bin/python -c "import cv2, numpy, pymupdf, PIL, PySide6, squarescan; print('ok')"
