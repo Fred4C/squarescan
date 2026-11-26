@@ -3,6 +3,8 @@ name: Mac-App bauen (Intel)
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "**.md"
   workflow_dispatch:
 
 jobs:
