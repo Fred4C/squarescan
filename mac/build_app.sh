@@ -27,9 +27,15 @@ echo "== Python: $PY ($("$PY" --version))"
 rm -rf .venv-mac build dist/SquareScan.app
 "$PY" -m venv .venv-mac
 .venv-mac/bin/pip install --upgrade pip
-# Feste Versionen, die noch unter macOS 12 (Monterey) laufen – unabhängig davon, auf welchem macOS gebaut wird
+# Pakete ausdrücklich für macOS 12 (Monterey) auswählen – unabhängig davon, auf welchem macOS gebaut wird.
+# (pip würde sonst auf neueren Macs Varianten nehmen, die erst ab macOS 14 laufen, z. B. bei numpy.)
 MIN_MACOS="12.0"
-.venv-mac/bin/pip install --only-binary=:all: -r requirements.txt -c mac/macos12-versionen.txt pyinstaller
+PYVER="$(.venv-mac/bin/python -c 'import sys; print(f"{sys.version_info[0]}.{sys.version_info[1]}")')"
+rm -rf build/wheels
+.venv-mac/bin/pip download --dest build/wheels --only-binary=:all: \
+  --platform "macosx_${MIN_MACOS/./_}_$ARCH" --python-version "$PYVER" --implementation cp \
+  -r requirements.txt -c mac/macos12-versionen.txt pyinstaller
+.venv-mac/bin/pip install --no-index --find-links build/wheels -r requirements.txt pyinstaller
 
 echo "== Selbsttest der Bibliotheken"
 .venv-mac/bin/python -c "import cv2, numpy, pymupdf, PIL, PySide6, squarescan; print('ok', cv2.__version__, PySide6.__version__, pymupdf.VersionBind)"
