@@ -1,0 +1,10 @@
+# Feste Versionen für den Mac-Build: die neuesten, die noch unter macOS 12 (Monterey) auf Intel laufen.
+# Neu ermitteln mit: pip install --dry-run --platform macosx_12_0_x86_64 --python-version 3.12 --only-binary=:all: ...
+numpy==2.5.5
+opencv-python-headless==4.10.0.84
+pymupdf==1.28.2
+pillow==13.0.0
+PySide6==6.9.3
+PySide6_Addons==6.9.3
+PySide6_Essentials==6.9.3
+shiboken6==6.9.3

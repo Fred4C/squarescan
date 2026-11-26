@@ -27,20 +27,21 @@ echo "== Python: $PY ($("$PY" --version))"
 rm -rf .venv-mac build dist/SquareScan.app
 "$PY" -m venv .venv-mac
 .venv-mac/bin/pip install --upgrade pip
-EXTRA=()
-# Neuere OpenCV-Pakete für Intel-Macs gibt es nur ab macOS 13 – davor eine ältere Version nehmen
-if [ "$ARCH" = "x86_64" ] && [ "${MACOS%%.*}" -lt 13 ]; then
-  EXTRA=("opencv-python-headless<4.10")
-fi
-.venv-mac/bin/pip install --only-binary=:all: -r requirements.txt ${EXTRA[@]+"${EXTRA[@]}"} pyinstaller
+# Feste Versionen, die noch unter macOS 12 (Monterey) laufen – unabhängig davon, auf welchem macOS gebaut wird
+MIN_MACOS="12.0"
+.venv-mac/bin/pip install --only-binary=:all: -r requirements.txt -c mac/macos12-versionen.txt pyinstaller
 
 echo "== Selbsttest der Bibliotheken"
-.venv-mac/bin/python -c "import cv2, numpy, pymupdf, PIL, PySide6, squarescan; print('ok')"
+.venv-mac/bin/python -c "import cv2, numpy, pymupdf, PIL, PySide6, squarescan; print('ok', cv2.__version__, PySide6.__version__, pymupdf.VersionBind)"
 
 .venv-mac/bin/pyinstaller --noconfirm --clean --windowed \
   --name SquareScan \
   --osx-bundle-identifier local.squarescan \
   squarescan_app.py
+
+echo "== Mindestversion prüfen (macOS $MIN_MACOS)"
+.venv-mac/bin/python mac/pruefe_macos_version.py dist/SquareScan.app "$MIN_MACOS"
+plutil -replace LSMinimumSystemVersion -string "$MIN_MACOS" dist/SquareScan.app/Contents/Info.plist
 
 # Ad-hoc signieren, damit macOS die lokal gebaute App startet
 codesign --force --deep --sign - dist/SquareScan.app
