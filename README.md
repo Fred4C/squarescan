@@ -31,14 +31,6 @@ Downloads unter „Artifacts“ löscht GitHub nach 90 Tagen.
   /Applications/SquareScan.app/Contents/MacOS/SquareScan
   ```
 
-### Scanner einstellen
-
-In **Digitale Bilder** (Image Capture) bzw. HP Smart:
-
-- **Sichern in:** `Dokumente/SquareScan/Eingang`
-- **Format:** PDF oder JPEG, **Auflösung:** 300 dpi
-- **„Einzelne Objekte erkennen“ / automatisches Begradigen oder Zuschneiden: AUS**
-
 ## Benutzung
 
 - **Automatisch** (Schalter „Eingangsordner überwachen“ im Bereich Automatik): Wenn du in den Eingang scannst, wird der Scan korrigiert nach `Dokumente/SquareScan/Korrigiert` gespeichert.
