@@ -80,11 +80,15 @@ Das Skript wählt alle Pakete so aus, dass die App ab **macOS 12** läuft ([mac/
 Es prüft danach jede Programmdatei der App ([mac/pruefe_macos_version.py](mac/pruefe_macos_version.py)) und macht eine Startprobe.
 Neuere Paketversionen setzen macOS 14 oder neuer voraus, deshalb die festen Versionen.
 
-## Kontrolle der Automatik
+## Testdaten
 
-`testseite.pdf` mit 100 % drucken und scannen. `squarescan.py messen scan.pdf` vermisst den Scan dann exakt über das Punktraster.
-Ein mit SquareScan korrigierter Scan der Testseite sollte danach höchstens etwa 0,03° schief sein.
-In [testdaten/](testdaten/) liegen ein solcher Scan und ein künstlich verzerrtes Beispiel.
+In [testdaten/](testdaten/) liegen eine DIN-A4-Testseite mit Fließtext, zwei Spalten und Grafiken
+(`testseite_vorlage.pdf`, zum Ausdrucken) und ihr Scan vom HP-Scanner (`testseite_scan.pdf`, gescannt unter macOS 12.7.6).
+Damit lässt sich die Automatik ausprobieren:
+
+```bash
+.venv/bin/python squarescan.py schaetzen testdaten/testseite_scan.pdf
+```
 
 ## Dateien
 
@@ -92,6 +96,6 @@ In [testdaten/](testdaten/) liegen ein solcher Scan und ein künstlich verzerrte
 |---|---|
 | `squarescan.py` | Kern: Erkennung, Korrektur, Speichern wie das Original; Kommandozeile |
 | `squarescan_app.py` | App (PySide6) |
-| `testseite.py` / `testseite.pdf` | Kontroll-Testseite (zum Neuerzeugen zusätzlich `reportlab` nötig) |
 | `mac/` | Mac-Build, Startskript, Prüfung der macOS-Version |
-| `testdaten/` | Testscans |
+| `testdaten/` | Testseite (Vorlage) und ihr Scan |
+| `bildschirmfotos/` | Bildschirmfotos der Mac-App (nur lokal, nicht auf GitHub) |
