@@ -9,6 +9,20 @@ Jede Seite wird einzeln bewertet:
 Eine Kalibrierung ist nicht nötig. Wenn eine Seite keine sicheren senkrechten Kanten hat, wird nur gedreht. Bei Fotos oder leeren Seiten wird nichts verändert.
 Die Größe (Maßstab) wird nicht korrigiert, weil ein normales Dokument sie nicht verrät.
 
+## So sieht es aus
+
+Die App unter macOS 12 mit dem Testscan aus `testdaten/`. Die Vorschau zeigt ein mm-Raster, rechts stehen die erkannten Werte und die Regler.
+
+**Vorher**: der Scan, wie er vom Scanner kommt. Die Textzeilen laufen schräg durch das Raster.
+
+![SquareScan: Scan vor der Korrektur](bilder/app-vorher.png)
+
+**Nachher**: der korrigierte Scan. Die Zeilen liegen gerade im Raster.
+
+![SquareScan: Scan nach der Korrektur](bilder/app-nachher.png)
+
+<sub>Die Aufnahmen stammen von einer früheren Version, die bei diesem Scan nur die Drehung korrigiert hat. Die aktuelle Version erkennt hier auch die Scherung von 0,17°.</sub>
+
 ## App auf dem Mac (Intel, ab macOS 12 Monterey)
 
 ### Herunterladen
@@ -90,4 +104,5 @@ Damit lässt sich die Automatik ausprobieren:
 | `squarescan_app.py` | App (PySide6) |
 | `mac/` | Mac-Build, Startskript, Prüfung der macOS-Version |
 | `testdaten/` | Testseite (Vorlage) und ihr Scan |
-| `bildschirmfotos/` | Bildschirmfotos der Mac-App (nur lokal, nicht auf GitHub) |
+| `bilder/` | Beispielbilder für die README (Benutzername unkenntlich gemacht) |
+| `bildschirmfotos/` | Original-Bildschirmfotos der Mac-App (nur lokal, nicht auf GitHub) |
