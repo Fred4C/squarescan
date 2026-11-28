@@ -17,11 +17,9 @@ Die App unter macOS 12 mit dem Testscan aus `testdaten/`. Die Vorschau zeigt ein
 
 ![SquareScan: Scan vor der Korrektur](bilder/app-vorher.png)
 
-**Nachher**: der korrigierte Scan. Die Zeilen liegen gerade im Raster.
+**Nachher**: der korrigierte Scan. Erkannt wurden eine Drehung von 0,947° und eine Scherung von 0,170°. Die Zeilen liegen jetzt gerade im Raster.
 
 ![SquareScan: Scan nach der Korrektur](bilder/app-nachher.png)
-
-<sub>Die Aufnahmen stammen von einer früheren Version, die bei diesem Scan nur die Drehung korrigiert hat. Die aktuelle Version erkennt hier auch die Scherung von 0,17°.</sub>
 
 ## App auf dem Mac (Intel, ab macOS 12 Monterey)
 
