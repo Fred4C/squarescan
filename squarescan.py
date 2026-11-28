@@ -26,7 +26,7 @@ import pymupdf
 
 # Schwellen der Schätzung (Kontrast = Schärfe am besten Winkel / typische Schärfe)
 MIN_KONTRAST_WAAG = 1.2     # darunter: keine Textzeilen erkannt (Foto, leere Seite)
-MIN_KONTRAST_SENK = 2.0     # darunter: keine fluchtenden Kanten -> nur Drehung
+MIN_KONTRAST_SENK = 1.5     # darunter: keine fluchtenden Kanten -> nur Drehung (Sicherheit kommt v. a. aus der Spanne)
 MAX_SPANNE_SENK = 0.02      # Senkrechte mit 3 Lückengrößen geschätzt; größere Spanne = unsicher
 MAX_SCHERUNG = 1.0          # größere Scherung ist unplausibel -> nur Drehung
 SCHAETZ_DPI = 200
