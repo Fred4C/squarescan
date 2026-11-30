@@ -25,14 +25,13 @@ Die App unter macOS 12 mit dem Testscan aus `testdaten/`. Die Vorschau zeigt ein
 
 ### Herunterladen
 
-GitHub baut die App bei jedem Hochladen automatisch auf einem Intel-Mac.
+1. Unter [Releases](https://github.com/Fred4C/squarescan/releases/latest) die Datei `SquareScan-x86_64.zip` herunterladen.
+2. Per Doppelklick entpacken und `SquareScan.app` in den Ordner **Programme** ziehen. Eine ältere Version vorher in den Papierkorb legen.
 
-1. Auf GitHub unter [Actions](https://github.com/Fred4C/squarescan/actions) den obersten Lauf mit grünem Haken öffnen.
-2. Ganz unten unter **Artifacts** auf `SquareScan-macOS-Intel` klicken.
-3. Zweimal entpacken: Der Download enthält `SquareScan-x86_64.zip`, und darin liegt die App.
-4. `SquareScan.app` in den Ordner **Programme** ziehen. Eine ältere Version vorher in den Papierkorb legen.
+Die App ist für Intel-Macs gebaut. Auf Macs mit Apple-Chip läuft sie voraussichtlich über Rosetta 2; getestet ist das nicht.
 
-Downloads unter „Artifacts“ löscht GitHub nach 90 Tagen.
+Jede Code-Änderung baut GitHub zusätzlich automatisch unter [Actions](https://github.com/Fred4C/squarescan/actions). Diese Testversionen
+liegen dort unter „Artifacts“, lassen sich nur mit GitHub-Konto herunterladen und werden nach 90 Tagen gelöscht.
 
 ### Erster Start
 
@@ -102,5 +101,24 @@ Damit lässt sich die Automatik ausprobieren:
 | `squarescan_app.py` | App (PySide6) |
 | `mac/` | Mac-Build, Startskript, Prüfung der macOS-Version |
 | `testdaten/` | Testseite (Vorlage) und ihr Scan |
-| `bilder/` | Beispielbilder für die README (Benutzername unkenntlich gemacht) |
-| `bildschirmfotos/` | Original-Bildschirmfotos der Mac-App (nur lokal, nicht auf GitHub) |
+| `bilder/` | Beispielbilder für die README |
+| `LICENSE` | Lizenztext (AGPL-3.0) |
+
+## Lizenz
+
+SquareScan steht unter der **GNU Affero General Public License v3.0** (AGPL-3.0), siehe [LICENSE](LICENSE).
+Grund: Die App enthält PyMuPDF, das selbst unter der AGPL-3.0 steht.
+
+Verwendete Bibliotheken und ihre Lizenzen (sie sind in der Mac-App enthalten):
+
+| Bibliothek | Lizenz |
+|---|---|
+| [PyMuPDF](https://github.com/pymupdf/PyMuPDF) / MuPDF | AGPL-3.0 |
+| [Qt for Python (PySide6)](https://www.qt.io/qt-for-python) / Qt | LGPL-3.0 |
+| [OpenCV](https://opencv.org) (opencv-python-headless) | Apache-2.0 |
+| [NumPy](https://numpy.org) | BSD-3-Clause |
+| [Pillow](https://python-pillow.org) | MIT-CMU (HPND) |
+| [Python](https://www.python.org) | PSF-Lizenz |
+| [PyInstaller](https://pyinstaller.org) (nur zum Bauen der Mac-App) | GPL-2.0 mit Ausnahme für gebaute Programme |
+
+Die Qt-Bibliotheken liegen in der Mac-App als eigene, austauschbare Dateien (`SquareScan.app/Contents/Frameworks`).

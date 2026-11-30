@@ -13,3 +13,6 @@ messung.txt
 
 # Bildschirmfotos der Mac-App nur lokal (zeigen den Benutzerordner)
 bildschirmfotos/
+
+# Projektnotizen für Claude Code: nur lokal, nicht veröffentlichen
+CLAUDE.md
